@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelCraft Studio | Design • Create • Inspire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07070b; --white:#f5f5f2; --muted:#a3a3ae;
+      --blue:#1c9dff; --purple:#a23cff; --line:rgba(255,255,255,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--bg); color:var(--white);
+      font-family:"DM Sans",sans-serif; overflow-x:hidden;
+    }
+    body:before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.04; z-index:10;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.065em;margin:0}
+    h1{font-size:clamp(50px,7vw,86px);line-height:.92}
+    h2{font-size:clamp(40px,5vw,65px);line-height:.97}
+    em{
+      font-style:normal;
+      background:linear-gradient(100deg,#fff 12%,#36adff 49%,#b44aff 85%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .nav{
+      height:84px; border-bottom:1px solid var(--line); display:flex;
+      justify-content:space-between;align-items:center;position:relative;z-index:4;
+    }
+    .brand{
+      color:#fff;text-decoration:none;font:700 16px "Space Grotesk";
+      display:flex;align-items:center;gap:3px;
+    }
+    .brand b{
+      width:29px;height:29px;border-radius:8px;margin-right:6px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#1aaaff,#783bff);font-style:italic;
+    }
+    .brand span{color:var(--blue)}
+    nav{display:flex;align-items:center;gap:28px}
+    nav a{color:#d6d6dc;text-decoration:none;font-size:14px}
+    nav .talk{padding:10px 16px;border:1px solid var(--line);border-radius:30px;color:#fff}
+    nav .talk i{color:var(--blue);font-style:normal;font-size:18px}
+    .menu{display:none;background:none;border:0;color:#fff;font-size:24px}
+
+    .hero{
+      min-height:670px;display:grid;grid-template-columns:1fr 1fr;
+      align-items:center;gap:20px;padding:70px 0;
+    }
+    .eyebrow{
+      color:#b7b7c0;font-size:11px;font-weight:700;letter-spacing:2px;margin:0 0 22px;
+    }
+    .eyebrow:before{
+      content:"";display:inline-block;width:27px;height:2px;margin:0 10px 3px 0;
+      background:linear-gradient(90deg,var(--blue),var(--purple));
+    }
+    .intro{max-width:460px;color:var(--muted);line-height:1.7;font-size:16px;margin:28px 0}
+    .buttons{display:flex;align-items:center;gap:24px}
+    .btn{
+      color:white;text-decoration:none;font-size:13px;font-weight:700;
+      display:inline-flex;align-items:center;gap:28px;padding:15px 19px;border-radius:5px;
+      transition:.25s;
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .primary{background:linear-gradient(105deg,#168eff,#9143ff);box-shadow:0 12px 32px #3e55a755}
+    .link{padding:0}.link span{color:var(--blue);font-size:20px}
+    .stats{display:flex;gap:50px;margin-top:54px}
+    .stats strong{display:block;font:600 29px "Space Grotesk"}
+    .stats strong span{color:var(--blue)}
+    .stats small{color:#8a8b95;font-size:11px}
+
+    .visual{height:490px;display:grid;place-items:center;position:relative}
+    .logo-box{
+      width:305px;height:305px;border-radius:50%;overflow:hidden;z-index:2;
+      box-shadow:0 0 0 1px #9050ff88,0 0 55px #214cdb88,0 0 110px #963fff44;
+      animation:float 5s ease-in-out infinite;
+    }
+    .logo-box img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+    .orb{position:absolute;border-radius:50%;filter:blur(10px)}
+    .orb.a{width:300px;height:300px;right:2%;top:7%;background:radial-gradient(circle,#147effaa,transparent 65%)}
+    .orb.b{width:270px;height:270px;left:3%;bottom:0;background:radial-gradient(circle,#9c2cffaa,transparent 65%)}
+    .orbit{position:absolute;border-radius:50%;border:1px solid #895dff55;animation:spin 25s linear infinite}
+    .orbit.one{width:455px;height:255px;transform:rotate(-26deg)}
+    .orbit.two{width:390px;height:420px;transform:rotate(38deg);border-style:dashed;animation-direction:reverse}
+    .tag{
+      position:absolute;z-index:3;background:#161622cc;border:1px solid #ffffff25;
+      backdrop-filter:blur(10px);padding:11px 16px;border-radius:9px;
+      box-shadow:0 15px 35px #0008;animation:float 4.6s ease-in-out infinite;
+    }
+    .tag span{color:#56b7ff;font-size:18px;margin-right:7px}
+    .tag b{font-size:10px;letter-spacing:1.2px}
+    .tag small{display:block;margin-left:27px;color:#aaaab5;font-size:10px}
+    .design{right:0;top:20%}.code{left:0;bottom:18%;animation-delay:-2s}
+
+    .ticker{
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      overflow:hidden;white-space:nowrap;background:#0d0d14;padding:17px 0;
+    }
+    .ticker div{display:inline-block;font:600 13px "Space Grotesk";letter-spacing:2px;animation:marquee 25s linear infinite}
+    .ticker span{color:#7a72ff;font-size:18px;padding:0 20px}
+
+    .services{padding:130px 0}
+    .heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-bottom:45px}
+    .heading .eyebrow{grid-column:span 2}
+    .heading p:last-child{margin:0;max-width:290px;color:var(--muted);line-height:1.6;font-size:14px}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+    .service{
+      border-right:1px solid var(--line);min-height:330px;padding:30px;position:relative;
+      transition:.3s;
+    }
+    .service:first-child{border-left:1px solid var(--line)}
+    .service:hover{background:linear-gradient(145deg,#15152a,#0d0d13);transform:translateY(-7px)}
+    .num{font-size:11px;color:#858692}.icon{font-size:29px;color:#55b4ff;margin:45px 0 20px}
+    .service:nth-child(2) .icon{color:#b05dff}
+    .service h3{font-size:29px;line-height:.95}.service p{font-size:13px;line-height:1.65;color:#9b9ca8;max-width:245px}
+    .service a{position:absolute;bottom:24px;color:#fff;text-decoration:none;font-size:24px}
+
+    .work{background:#efefea;color:#0a0a10;padding:120px 0}
+    .work-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
+    .ghost{border:1px solid #aaa;color:#111;background:#f7f7f1}
+    .projects{display:grid;grid-template-columns:1.25fr .85fr;gap:24px}
+    .project:last-child{grid-column:2}.art{height:295px;overflow:hidden;position:relative}
+    .big .art{height:470px}.nova{background:#b9ff55;display:grid;place-items:center}
+    .nova:before{content:"";position:absolute;width:320px;height:320px;border:24px solid #101114;border-radius:50%;box-shadow:0 0 0 22px #71db29}
+    .nova span{position:relative;text-align:center;font:700 clamp(40px,5vw,66px)/.78 "Space Grotesk";letter-spacing:-5px;z-index:1}
+    .nova small{font-size:.25em;letter-spacing:3px}.luma{background:#ff766d;padding:31px}
+    .screen{height:100%;background:#fff0d5;padding:27px;color:#181825}.screen b{font:700 34px "Space Grotesk";letter-spacing:-3px}
+    .screen p{font:600 27px/1.05 "Space Grotesk";width:180px}.screen i{position:absolute;width:100px;height:100px;border-radius:50%;right:48px;bottom:48px;background:#7250ff;box-shadow:-62px -56px 0 -12px #ffb93d}
+    .rise{background:#1b1c23;padding:35px;color:#fbe45b}.rise b{font:700 58px/.72 "Space Grotesk";letter-spacing:-5px}.rise small{position:absolute;bottom:35px;left:38px;color:white;letter-spacing:3px;text-transform:uppercase;font-size:10px}
+    .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 30px}.meta small{font-size:10px;letter-spacing:1px;color:#666}
+    .meta h3{font-size:19px;margin-top:5px}.meta>span{font-size:23px}
+
+    .about{display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;padding:145px 0}
+    .about-no{font:700 clamp(110px,16vw,190px)/.7 "Space Grotesk";letter-spacing:-13px;background:linear-gradient(135deg,#258dff,#9a42ff);-webkit-background-clip:text;color:transparent}
+    .about p:not(.eyebrow){max-width:530px;color:var(--muted);line-height:1.75;margin:28px 0;font-size:15px}
+
+    .contact{
+      position:relative;overflow:hidden;text-align:center;border:1px solid var(--line);
+      margin-bottom:90px;padding:100px 20px 32px;background:radial-gradient(circle at 50% 105%,#2e1b7c,transparent 43%);
+    }
+    .contact h2{font-size:clamp(48px,7vw,80px);margin-bottom:32px}.contact .eyebrow{position:relative}
+    .details{border-top:1px solid var(--line);padding-top:22px;margin-top:83px;display:flex;justify-content:center;gap:28px}
+    .details a{color:#bfc0c8;text-decoration:none;font-size:12px}
+    footer{min-height:80px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#858692;font-size:11px}
+    footer>a:last-child{color:#ddd;text-decoration:none}
+
+    .reveal{opacity:0;transform:translateY(25px);transition:.8s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @keyframes float{50%{transform:translateY(-15px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes marquee{to{transform:translateX(-42%)}}
+
+    @media(max-width:760px){
+      .wrap{width:min(100% - 34px,1160px)}.nav{height:72px}
+      nav{display:none}.menu{display:block}
+      .nav.open nav{display:flex;position:absolute;top:70px;left:0;right:0;background:#11111a;border:1px solid var(--line);padding:22px;flex-direction:column;align-items:flex-start;z-index:10}
+      .hero{grid-template-columns:1fr;padding-top:65px}.visual{height:380px;order:-1}
+      .logo-box{width:240px;height:240px}.orbit.one{width:350px;height:210px}.orbit.two{width:320px;height:340px}
+      .design{right:-4px}.code{left:-4px}.heading{display:block}.heading p:last-child{margin-top:20px}
+      .service-grid,.projects{grid-template-columns:1fr}.service{border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-height:260px}
+      .icon{margin:28px 0 18px}.big .art{height:330px}.project:last-child{grid-column:auto}
+      .about{grid-template-columns:1fr;padding:100px 0}.about-no{font-size:120px}
+      .work-head{align-items:flex-start;gap:20px;flex-direction:column}.contact{margin-bottom:50px;padding-top:70px}
+      .details{margin-top:60px;flex-direction:column;gap:11px}footer{padding:22px 0;flex-wrap:wrap;gap:17px}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav wrap">
+    <a class="brand" href="#home"><b>P</b> PIXEL<span>CRAFT</span></a>
+    <button class="menu" aria-label="Open menu">☰</button>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="talk" href="#contact">Let's talk <i>↗</i></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="reveal">
+        <p class="eyebrow">CREATIVE DIGITAL STUDIO</p>
+        <h1>Design that <em>moves</em><br>your world.</h1>
+        <p class="intro">PixelCraft Studio turns bold ideas into memorable visual identities, scroll-stopping graphics and high-performing digital experiences.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#contact">Start a project <span>→</span></a>
+          <a class="btn link" href="#work">View our work <span>↓</span></a>
+        </div>
+        <div class="stats">
+          <div><strong>50<span>+</span></strong><small>Projects crafted</small></div>
+          <div><strong>100<span>%</span></strong><small>Passion driven</small></div>
+        </div>
+      </div>
+
+      <div class="visual reveal">
+        <div class="orb a"></div><div class="orb b"></div>
+        <div class="orbit one"></div><div class="orbit two"></div>
+        <div class="logo-box"><img src="pixelcraft-logo.png" alt="PixelCraft Studio Logo"></div>
+        <div class="tag design"><span>✦</span><b>DESIGN</b><small>with purpose</small></div>
+        <div class="tag code"><span>&lt;/&gt;</span><b>DEVELOP</b><small>with precision</small></div>
+      </div>
+    </section>
+
+    <section class="ticker">
+      <div>
+        BRAND IDENTITY <span>✦</span> GRAPHIC DESIGN <span>✦</span> WEB DEVELOPMENT <span>✦</span> SOCIAL MEDIA <span>✦</span>
+        BRAND IDENTITY <span>✦</span> GRAPHIC DESIGN <span>✦</span> WEB DEVELOPMENT <span>✦</span> SOCIAL MEDIA <span>✦</span>
+      </div>
+    </section>
+
+    <section class="services wrap" id="services">
+      <div class="heading reveal">
+        <p class="eyebrow">WHAT WE DO</p>
+        <h2>Built for brands<br>that want <em>more.</em></h2>
+        <p>One creative partner for every pixel your brand needs.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service reveal">
+          <span class="num">01</span><div class="icon">✦</div>
+          <h3>Graphic<br>Design</h3>
+          <p>Logos, brand systems, campaign creatives and visual stories that make an impact.</p>
+          <a href="#contact">↗</a>
+        </article>
+        <article class="service reveal">
+          <span class="num">02</span><div class="icon">⌘</div>
+          <h3>Web<br>Development</h3>
+          <p>Fast, beautiful and responsive websites designed to turn visitors into clients.</p>
+          <a href="#contact">↗</a>
+        </article>
+        <article class="service reveal">
+          <span class="num">03</span><div class="icon">◉</div>
+          <h3>Social Media<br>Design</h3>
+          <p>On-brand social content made to stop the scroll and grow your community.</p>
+          <a href="#contact">↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="work-head reveal">
+          <div>
+            <p class="eyebrow">SELECTED WORK</p>
+            <h2>Made to be<br><em>remembered.</em></h2>
+          </div>
+          <a class="btn ghost" href="#contact">Your project next →</a>
+        </div>
+
+        <div class="projects">
+          <article class="project big reveal">
+            <div class="art nova"><span>NOVA<br><small>COLLECTIVE</small></span></div>
+            <div class="meta"><div><small>BRAND IDENTITY</small><h3>Nova Collective</h3></div><span>↗</span></div>
+          </article>
+
+          <article class="project reveal">
+            <div class="art luma">
+              <div class="screen">
+                <b>luma.</b><p>We shape the future.</p><i></i>
+              </div>
+            </div>
+            <div class="meta"><div><small>WEB DESIGN</small><h3>Luma Studio</h3></div><span>↗</span></div>
+          </article>
+
+          <article class="project reveal">
+            <div class="art rise"><b>RISE<br>ABOVE</b><small>Athletic Club</small></div>
+            <div class="meta"><div><small>CAMPAIGN DESIGN</small><h3>Rise Athletics</h3></div><span>↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about">
+      <div class="about-no reveal">01+</div>
+      <div class="reveal">
+        <p class="eyebrow">THE PIXELCRAFT WAY</p>
+        <h2>Where ideas become<br><em>digital magic.</em></h2>
+        <p>We blend strategy, sharp design and a little bit of obsession to create work that feels as good as it performs. No templates. No noise. Just thoughtful creative built around your ambition.</p>
+        <a class="btn link" href="#contact">Create something remarkable <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+      <h2>Let's make it<br><em>unforgettable.</em></h2>
+      <a class="btn primary" href="mailto:pixelcrafts32@gmail.com">Say hello <span>↗</span></a>
+
+      <div class="details">
+        <a href="tel:+923006391166">0300 6391166</a>
+        <a href="mailto:pixelcrafts32@gmail.com">pixelcrafts32@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#home"><b>P</b> PIXEL<span>CRAFT</span></a>
+    <span>© 2026 PixelCraft Studio. Design • Create • Inspire.</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({isIntersecting,target}) => {
+        if(isIntersecting){
+          target.classList.add("show");
+          observer.unobserve(target);
+        }
+      });
+    }, {threshold:.12});
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    const nav = document.querySelector(".nav");
+    document.querySelector(".menu").addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => nav.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
